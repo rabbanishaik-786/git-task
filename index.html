@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clearwave Landing Page</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background:#eaf7f4;
+  color:#092521;
+}
+
+a{
+  text-decoration:none;
+  color:#31544f;
+}
+
+p{
+  color:#55716d;
+  line-height:1.8;
+}
+
+h1{
+  font-size:66px;
+  line-height:1.05;
+  font-weight:800;
+  letter-spacing:-2px;
+}
+
+h2{
+  font-size:48px;
+  font-weight:800;
+  line-height:1.15;
+}
+
+em{
+  font-family:Georgia, serif;
+  color:#178b7b;
+}
+
+.bg-light-green{
+  background:#f4fbf9;
+}
+
+.text-green{
+  color:#178b7b;
+}
+
+.logo{
+  font-weight:800;
+  color:#092521;
+}
+
+.logo span{
+  color:#178b7b;
+}
+
+.nav-link{
+  font-size:13px;
+  color:#31544f;
+  margin:0 14px;
+}
+
+.btn-green{
+  background:#178b7b;
+  color:white;
+  border-radius:30px;
+  padding:13px 28px;
+  font-weight:700;
+  box-shadow:0 12px 28px rgba(23,139,123,.28);
+}
+
+.btn-green:hover{
+  background:#127568;
+  color:white;
+}
+
+.btn-soft{
+  border:1px solid #d4e7e3;
+  background:white;
+  color:#178b7b;
+  border-radius:30px;
+  padding:13px 24px;
+  font-weight:700;
+}
+
+.badge-box{
+  background:white;
+  color:#178b7b;
+  padding:8px 16px;
+  border-radius:25px;
+  font-size:12px;
+  font-weight:700;
+  display:inline-block;
+}
+
+.section-space{
+  padding:95px 0;
+}
+
+.card-box{
+  background:white;
+  border-radius:22px;
+  padding:35px;
+  box-shadow:0 25px 60px rgba(0,0,0,.10);
+}
+
+.hero{
+  min-height:650px;
+  padding:95px 0;
+}
+
+.dashboard{
+  position:relative;
+}
+
+.dot{
+  width:8px;
+  height:8px;
+  display:inline-block;
+  border-radius:50%;
+  margin-right:6px;
+}
+
+.bars{
+  height:120px;
+  display:flex;
+  align-items:end;
+  gap:14px;
+}
+
+.bars span{
+  flex:1;
+  background:#178b7b;
+  border-radius:5px;
+}
+
+.bars span:nth-child(1){height:35px;opacity:.15}
+.bars span:nth-child(2){height:55px;opacity:.18}
+.bars span:nth-child(3){height:45px;opacity:.15}
+.bars span:nth-child(4){height:80px}
+.bars span:nth-child(5){height:60px;opacity:.18}
+.bars span:nth-child(6){height:90px}
+.bars span:nth-child(7){height:100px}
+
+.stat{
+  background:#eaf7f4;
+  padding:16px;
+  border-radius:14px;
+  font-size:12px;
+  color:#55716d;
+}
+
+.stat b{
+  font-size:20px;
+  color:#092521;
+}
+
+.float-card{
+  position:absolute;
+  top:25px;
+  right:-20px;
+  background:#178b7b;
+  color:white;
+  padding:18px;
+  border-radius:16px;
+}
+
+.small-card{
+  position:absolute;
+  left:-25px;
+  bottom:-20px;
+  background:white;
+  padding:14px 18px;
+  border-radius:14px;
+  font-size:12px;
+  box-shadow:0 20px 40px rgba(0,0,0,.12);
+}
+
+.brand-row span{
+  color:#55716d;
+  font-weight:700;
+  font-size:14px;
+}
+
+.mock-line{
+  background:#eaf7f4;
+  padding:14px;
+  border-radius:10px;
+  margin:12px 0;
+  color:#55716d;
+  font-size:13px;
+}
+
+.mini-box{
+  background:white;
+  padding:18px;
+  border-radius:12px;
+  box-shadow:0 12px 30px rgba(0,0,0,.07);
+}
+
+ul{
+  padding:0;
+  list-style:none;
+}
+
+li{
+  margin:12px 0;
+  color:#55716d;
+}
+
+li::before{
+  content:"✓ ";
+  color:#178b7b;
+  font-weight:700;
+}
+
+.numbers{
+  border-top:1px solid #d4e7e3;
+  border-bottom:1px solid #d4e7e3;
+}
+
+.numbers b{
+  font-size:42px;
+}
+
+.popular{
+  background:#092521;
+  color:white;
+  transform:scale(1.06);
+}
+
+.popular p,
+.popular li,
+.popular h4{
+  color:#c7d9d6;
+}
+
+.stars{
+  color:#178b7b;
+  letter-spacing:3px;
+}
+
+.tag{
+  background:white;
+  padding:12px 24px;
+  border-radius:25px;
+  margin:8px;
+  display:inline-block;
+  color:#55716d;
+  font-weight:700;
+  font-size:13px;
+  box-shadow:0 8px 20px rgba(0,0,0,.07);
+}
+
+.faq-item{
+  display:flex;
+  justify-content:space-between;
+  padding:24px 0;
+  border-bottom:1px solid #d4e7e3;
+  font-weight:700;
+  color:#31544f;
+}
+
+.cta{
+  background:#092521;
+  border-radius:28px;
+  padding:70px;
+}
+
+footer{
+  background:#092521;
+  padding:75px 0 35px;
+}
+
+footer p{
+  color:#8aa39f;
+  font-size:14px;
+}
+
+.social span{
+  background:#123631;
+  color:#8aa39f;
+  width:32px;
+  height:32px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:8px;
+  margin-right:8px;
+}
+
+.footer-bottom{
+  border-top:1px solid #123631;
+  margin-top:50px;
+  padding-top:25px;
+  color:#8aa39f;
+  font-size:12px;
+}
+
+@media(max-width:768px){
+  h1{font-size:46px}
+  h2{font-size:36px}
+
+  .popular{
+    transform:none;
+  }
+
+  .float-card,
+  .small-card{
+    position:static;
+    margin-top:15px;
+  }
+
+  .cta{
+    padding:40px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg py-4">
+  <div class="container">
+    <a class="navbar-brand logo" href="#">clear<span>wave</span></a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-center" id="menu">
+      <ul class="navbar-nav">
+        <li><a class="nav-link" href="#">App</a></li>
+        <li><a class="nav-link" href="#">Features</a></li>
+        <li><a class="nav-link" href="#">Pricing</a></li>
+        <li><a class="nav-link" href="#">Reviews</a></li>
+        <li><a class="nav-link" href="#">FAQ</a></li>
+      </ul>
+    </div>
+
+    <div class="d-none d-lg-flex gap-3 align-items-center">
+      <a href="#">Sign in</a>
+      <button class="btn btn-green">Start Free Trial</button>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="badge-box">★ Rated #1 Productivity SaaS of 2024</span>
+        <h1 class="my-4">Your workflow,<br><em>finally clear.</em></h1>
+        <p>Clearwave unifies your team’s projects, data, and communication into one calm, focused surface. Less noise, more done.</p>
+
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <button class="btn btn-green">Start Free — No Card →</button>
+          <button class="btn btn-soft">▶ See it in action</button>
+        </div>
+
+        <div class="d-flex flex-wrap gap-4 mt-5 small text-secondary">
+          <span>◎ SOC 2 Certified</span>
+          <span>↯ 99.9% Uptime SLA</span>
+          <span>♟ 50k+ Teams</span>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="dashboard">
+          <div class="card-box">
+            <span class="dot bg-danger"></span>
+            <span class="dot bg-warning"></span>
+            <span class="dot bg-success"></span>
+
+            <h5 class="my-4">Team Performance</h5>
+
+            <div class="bars mb-4">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-4"><div class="stat"><b>94%</b><br>Task Rate</div></div>
+              <div class="col-4"><div class="stat"><b>2.4k</b><br>Active Users</div></div>
+              <div class="col-4"><div class="stat"><b>18h</b><br>Saved / week</div></div>
+            </div>
+          </div>
+
+          <div class="float-card">↑ 34%<br><small>Output this week</small></div>
+          <div class="small-card"><b>✦ New integration</b><br>Slack connected just now</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-light-green py-5 border-top border-bottom text-center">
+  <div class="container">
+    <p class="small text-uppercase">Trusted by forward-thinking teams at</p>
+    <div class="brand-row d-flex flex-wrap justify-content-between gap-4 mt-4">
+      <span>▦ Nexaflow</span>
+      <span>◉ Meridian</span>
+      <span>▲ Vanta Labs</span>
+      <span>▭ Pulsar HQ</span>
+      <span>♟ Arclight</span>
+      <span>✦ Korova Co.</span>
+    </div>
+  </div>
+</section>
+
+<section class="section-space bg-light-green text-center">
+  <div class="container">
+    <span class="badge-box">● MOBILE APP</span>
+    <h2 class="my-4">Your workspace,<br><em>in your pocket</em></h2>
+    <p>The Clearwave mobile app brings every dashboard, task, and notification to you — beautifully adapted for any screen.</p>
+    <div class="mt-4 text-green">‹ • • ● • ›</div>
+  </div>
+</section>
+
+<section class="section-space">
+  <div class="container text-center">
+    <span class="badge-box">● PLATFORM FEATURES</span>
+    <h2 class="my-4">Built for <em>clarity</em><br>at every scale</h2>
+    <p>Every feature is designed to reduce friction and surface what matters. No bloat, no configuration maze.</p>
+
+    <div class="row align-items-center g-5 mt-5 text-start">
+      <div class="col-lg-6">
+        <small class="text-green">01 — UNIFIED DASHBOARD</small>
+        <h3 class="fw-bold my-3">Every metric, one calm surface</h3>
+        <p>Pull data from any source into a single, composable view. Share live dashboards with stakeholders — no exports, no screenshots.</p>
+        <ul>
+          <li>Drag-and-drop widget builder</li>
+          <li>Real-time data sync across all sources</li>
+          <li>Role-based sharing with granular permissions</li>
+        </ul>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="card-box">
+          <div class="row g-3">
+            <div class="col-6"><div class="mini-box"><small>Monthly Revenue</small><h3>$84.2k</h3></div></div>
+            <div class="col-6"><div class="mini-box"><small>Active Users</small><h3>12,481</h3></div></div>
+          </div>
+          <div class="mock-line">Q3 Report synced <b>Done</b></div>
+          <div class="mock-line">Team review pending <b>Active</b></div>
+          <div class="mock-line">Analytics export <b>Queued</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row align-items-center g-5 mt-5 text-start">
+      <div class="col-lg-6">
+        <div class="card-box">
+          <div class="mock-line">Weekly digest → Slack <b>Running</b></div>
+          <div class="mock-line">Lead scored → Notify sales <b>Running</b></div>
+          <div class="mock-line">Invoice due → Alert CFO <b>Active</b></div>
+          <div class="mock-line">Report sync → Drive <b>Paused</b></div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <small class="text-green">02 — SMART AUTOMATION</small>
+        <h3 class="fw-bold my-3">Routines that run <em>themselves</em></h3>
+        <p>Build automation flows with natural language. Clearwave understands your intent and suggests the next step.</p>
+        <ul>
+          <li>Natural language automation builder</li>
+          <li>500+ pre-built trigger templates</li>
+          <li>Full audit trail for every action</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="numbers py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-3"><b>17k+</b><br><strong>Teams Worldwide</strong><p>Across 80+ countries</p></div>
+      <div class="col-md-3"><b>11%</b><br><strong>Avg. Productivity Gain</strong><p>Measured in first 30 days</p></div>
+      <div class="col-md-3"><b>34.3%</b><br><strong>Uptime SLA</strong><p>Guaranteed and monitored</p></div>
+      <div class="col-md-3"><b>6h</b><br><strong>Saved Per Team Weekly</strong><p>On average across all plans</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-space bg-light-green text-center">
+  <div class="container">
+    <span class="badge-box">● PRICING</span>
+    <h2 class="my-4">Simple, <em>transparent</em> pricing</h2>
+    <p>No hidden fees. No surprise overages. Cancel anytime.</p>
+
+    <div class="row g-4 mt-5">
+      <div class="col-lg-4">
+        <div class="card-box h-100 text-start">
+          <h4>STARTER</h4>
+          <h3>$20 <small>/ mo</small></h3>
+          <p>For individuals and small teams getting started with structured workflows.</p>
+          <hr>
+          <ul>
+            <li>Up to 5 team members</li>
+            <li>10 active dashboards</li>
+            <li>Basic automations</li>
+            <li>7-day data history</li>
+            <li>Email support</li>
+          </ul>
+          <button class="btn btn-soft w-100">Start Free Trial</button>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="card-box popular h-100 text-start">
+          <h4>MOST POPULAR</h4>
+          <h3>$60 <small>/ mo</small></h3>
+          <p>For growing teams that need powerful automation and advanced reporting.</p>
+          <hr>
+          <ul>
+            <li>Up to 25 team members</li>
+            <li>Unlimited dashboards</li>
+            <li>Advanced automations</li>
+            <li>90-day data history</li>
+            <li>Priority chat support</li>
+          </ul>
+          <button class="btn btn-green w-100">Start Free Trial</button>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="card-box h-100 text-start">
+          <h4>ENTERPRISE</h4>
+          <h3>$150 <small>/ mo</small></h3>
+          <p>For large organizations with custom requirements and compliance needs.</p>
+          <hr>
+          <ul>
+            <li>Unlimited members</li>
+            <li>Custom integrations & API</li>
+            <li>SSO & advanced permissions</li>
+            <li>Unlimited data history</li>
+            <li>Dedicated success manager</li>
+          </ul>
+          <button class="btn btn-soft w-100">Contact Sales</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-space text-center">
+  <div class="container">
+    <h2>Teams that <em>love</em> Clearwave</h2>
+    <p>Don’t take our word for it — here’s what real teams say after 90 days.</p>
+
+    <div class="row g-4 mt-5 text-start">
+      <div class="col-lg-4">
+        <div class="card-box h-100">
+          <div class="stars">★★★★★</div>
+          <p>“We replaced three separate tools with Clearwave and actually have fewer meetings now.”</p>
+          <strong>Sarah Lindqvist</strong><br>
+          <small>Head of Operations</small>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="card-box h-100">
+          <div class="stars">★★★★★</div>
+          <p>“The mobile app alone justified the switch. I can review dashboards between meetings.”</p>
+          <strong>Marcus Reyes</strong><br>
+          <small>Product Director</small>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="card-box h-100">
+          <div class="stars">★★★★★</div>
+          <p>“Onboarding our 30-person team took one afternoon. The learning curve is genuinely flat.”</p>
+          <strong>Priya Kapoor</strong><br>
+          <small>Engineering Lead</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-space bg-light-green text-center">
+  <div class="container">
+    <span class="badge-box">● INTEGRATIONS</span>
+    <h2 class="my-4">Connects with your<br><em>existing stack</em></h2>
+
+    <div>
+      <span class="tag">Slack</span>
+      <span class="tag">Google Sheets</span>
+      <span class="tag">Google Drive</span>
+      <span class="tag">Zapier</span>
+      <span class="tag">Stripe</span>
+      <span class="tag">GitHub</span>
+      <span class="tag">Notion</span>
+      <span class="tag">Mailchimp</span>
+      <span class="tag">HubSpot</span>
+      <span class="tag">Airtable</span>
+      <span class="tag">Intercom</span>
+      <span class="tag">Salesforce</span>
+      <span class="tag">Figma</span>
+      <span class="tag">Linear</span>
+      <span class="tag">Jira</span>
+      <span class="tag">Webflow</span>
+    </div>
+  </div>
+</section>
+
+<section class="section-space">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <span class="badge-box">● FAQ</span>
+        <h2 class="my-4">Questions,<br><em>answered</em></h2>
+        <p>Can’t find what you’re looking for? Reach our team at hello@clearwave.io — we reply within 2 hours.</p>
+      </div>
+
+      <div class="col-lg-8">
+        <div class="faq-item"><span>Is there a free trial?</span><span>+</span></div>
+        <div class="faq-item"><span>How does pricing work for larger teams?</span><span>+</span></div>
+        <div class="faq-item"><span>Can I migrate data from another tool?</span><span>+</span></div>
+        <div class="faq-item"><span>What does the 99.9% uptime SLA mean?</span><span>+</span></div>
+        <div class="faq-item"><span>Is my data secure?</span><span>+</span></div>
+        <div class="faq-item"><span>Can I cancel anytime?</span><span>+</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="cta">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <span class="badge-box">✦ GET STARTED TODAY</span>
+          <h2 class="text-white my-4">Ready for a<br><em>clearer workflow?</em></h2>
+          <p>Join 50,000+ teams who replaced chaos with clarity. Set up in under 10 minutes.</p>
+        </div>
+
+        <div class="col-lg-4 d-grid gap-3">
+          <button class="btn btn-green">Start Free Trial →</button>
+          <button class="btn btn-outline-light rounded-pill">Schedule a demo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <h3>clear<span class="text-green">wave</span></h3>
+        <p>The calm, powerful workspace for teams that want to focus on work — not on managing it.</p>
+        <div class="social">
+          <span>𝕏</span>
+          <span>in</span>
+          <span>▶</span>
+          <span>♪</span>
+        </div>
+      </div>
+
+      <div class="col-lg-2">
+        <h6>PRODUCT</h6>
+        <p>Features<br>Mobile App<br>Pricing<br>Integrations<br>Changelog</p>
+      </div>
+
+      <div class="col-lg-2">
+        <h6>COMPANY</h6>
+        <p>About<br>Blog<br>Careers<br>Press Kit<br>Status</p>
+      </div>
+
+      <div class="col-lg-2">
+        <h6>SUPPORT</h6>
+        <p>Help Center<br>Documentation<br>Security<br>Contact<br>Community</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom d-flex flex-wrap justify-content-between">
+      <span>© 2026 Clearwave. Design by TemplateMo</span>
+      <span>Privacy Policy &nbsp;&nbsp; Terms of Service &nbsp;&nbsp; Cookie Policy</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
